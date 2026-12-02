@@ -5,26 +5,58 @@
 #include <algorithm>
 using namespace std;
 typedef long long ll;
-ll minim(int *m, int len){
-    int min = *m;
-    for (int i = 0; i < len;i++){
-        if(m[i] < min){
-            min = m[i];
+ll percent(ll a, ll b){
+    return (a * (100 - b) + 99) / 100; // 0.7
+}
+int main(){
+    ll n;
+    ll sum = 0;
+    ll mx = 0;
+    ll mx1 = 0;
+    ll mx2 = 0;
+    cin >> n;
+    vector<ll> v; 
+    for (int i = 0; i < n; i++) {
+        ll x;
+        cin >> x;
+        sum += x; 
+        if (x > 100) {
+            v.push_back(x); 
         }
     }
-    return min;
-}
-
-int main(){
-    int k;
-    int m[5];
-    for (int i = 0; i < 5;i++){
-        cin >> m[i];
-        int k = minim(m, 5);
+    sort(v.begin(), v.end());
+    for (int i = 0; i < v.size() / 2; i++) {
+        mx = max(mx, v[i]);
+        mx2 += v[i];
     }
-        cout << k << endl;
+    sum -= mx2;
+    mx1 = percent(mx2, 30);//269 * 0.7 + 1 = 189
+    sum += mx1; //1314
+    cout << sum << endl
+         << mx << endl;
     return 0;
 
+
+    /*ll minim(int *m, int len){
+        int min = *m;
+        for (int i = 0; i < len;i++){
+            if(m[i] < min){
+                min = m[i];
+            }
+        }
+        return min;
+    }
+
+    int main(){
+        int k;
+        int m[5];
+        for (int i = 0; i < 5;i++){
+            cin >> m[i];
+            int k = minim(m, 5);
+        }
+            cout << k << endl;
+        return 0;
+    */
     /*ios::sync_with_stdio(false);
     cin.tie(nullptr);
     ll n, q, num;
