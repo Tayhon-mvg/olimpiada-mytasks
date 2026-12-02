@@ -16,8 +16,13 @@ ll minim(int *m, int len){
 }
 
 int main(){
-    int m[] = {2, 3, 6, 8, 5};
-    cout << minim(m, 5) << endl;
+    int k;
+    int m[5];
+    for (int i = 0; i < 5;i++){
+        cin >> m[i];
+        int k = minim(m, 5);
+    }
+        cout << k << endl;
     return 0;
 
     /*ios::sync_with_stdio(false);
