@@ -1,0 +1,88 @@
+#include <iostream>
+#include <map>
+#include <set>
+#include <vector>
+#include <algorithm>
+using namespace std;
+typedef long long ll;
+ll minim(int *m, int len){
+    int min = *m;
+    for (int i = 0; i < len;i++){
+        if(m[i] < min){
+            min = m[i];
+        }
+    }
+    return min;
+}
+
+int main(){
+    int m[] = {2, 3, 6, 8, 5};
+    cout << minim(m, 5) << endl;
+    return 0;
+
+    /*ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    ll n, q, num;
+    cin >> n >> q;
+    // v[x] хранит номер последнего запроса, когда песню x перенесли в конец
+    vector<ll> v(n + 1, 0);
+    for (ll i = 1; i <= q; i++) {
+        cin >> num;
+        v[num] = i;
+    }
+    // Сначала выводим песни, которые ни разу не двигали
+    for (ll x = 1; x <= n; x++) {
+        if (v[x] == 0) {
+            cout << x << " ";
+        }
+    }
+    // Собираем перемещённые песни в пары {время_запроса, номер_песни}
+    vector<pair<ll, ll>> res;
+    for (ll x = 1; x <= n; x++) {
+        if (v[x] > 0) {
+            res.push_back({v[x], x});
+        }
+    }
+    sort(res.begin(), res.end());
+    for (auto x : res) {
+        cout << x.second << " ";
+    }
+    return 0;
+    */
+    /*ll n;
+    ll k;
+    string s;
+    cin >> n;
+    map<char, int> s1 = {
+        {'a', 1}, {'b', 1}, {'c', 1},
+        {'d', 2}, {'e', 2},
+        {'f', 3}, {'g', 3}, {'h', 3},
+        {'i', 4}, {'j', 4},
+        {'k', 5}, {'l', 5}, {'m', 5},
+        {'n', 6}, {'o', 6},
+        {'p', 7}, {'q', 7}, {'r', 7},
+        {'s', 8}, {'t', 8},
+        {'u', 9}, {'v', 9}, {'w', 9},
+        {'x', 0}, {'y', 0}, {'z', 0}};
+    set<string> num;//множество уникальных номеров
+    for (int i = 0; i < n;i++){
+        cin >> s;
+        string n = "";//сборка номера
+        for(char j:s){
+            n += s1[j];
+        }
+        num.insert(n);
+    }
+    cout << num.size() << endl;
+    return 0;
+    */
+
+        /*ll n;
+    cin>>n;
+    ll w = n / 7;
+    ll d = n % 7;
+    ll work = w * 5 + min(d, 5ll);
+    ll t = work * (work + 1) / 2;
+    cout<< t << endl;
+    return 0;*/
+}
