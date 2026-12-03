@@ -1,37 +1,62 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef long long ll;
-ll percent(ll a, ll b){
-    return (a * (100 - b) + 99) / 100; // 0.7
-}
 int main(){
-    ll n;
-    ll sum = 0;
-    ll mx = 0;
-    ll mx1 = 0;
-    ll mx2 = 0;
-    cin >> n;
-    vector<ll> v; 
-    for (int i = 0; i < n; i++) {
-        ll x;
-        cin >> x;
-        sum += x; 
-        if (x > 100) {
-            v.push_back(x); 
+    ifstream file("numbers.txt");
+    if(file.is_open()){
+        ofstream file1("even.txt");
+        ofstream file2("odd.txt");
+        int x;
+        while ((file >> x)){
+            cout << x << " ";
+            if (x % 2 == 0){
+                file1 << x << " ";
+            }
+                else {
+                    file2 << x << " ";
+                }
         }
     }
-    sort(v.begin(), v.end());
-    for (int i = 0; i < v.size() / 2; i++) {
-        mx = max(mx, v[i]);
-        mx2 += v[i];
-    }
-    sum -= mx2;
-    mx1 = percent(mx2, 30);//269 * 0.7 + 1 = 189
-    sum += mx1; //1314
-    cout << sum << endl
-         << mx << endl;
-    return 0;
+    file.close();
 
+    /*ofstream file("lesson.txt", ios_base::out);
+    if(file.is_open()){
+        file << "Hello world" << endl;
+        file.close();
+    }
+    cout << "Ready" << endl;
+*/
+    /*ll percent(ll a, ll b){
+        return (a * (100 - b) + 99) / 100; // 0.7
+    }
+    int main(){
+        ll n;
+        ll sum = 0;
+        ll mx = 0;
+        ll mx1 = 0;
+        ll mx2 = 0;
+        cin >> n;
+        vector<ll> v;
+        for (int i = 0; i < n; i++) {
+            ll x;
+            cin >> x;
+            sum += x;
+            if (x > 100) {
+                v.push_back(x);
+            }
+        }
+        sort(v.begin(), v.end());
+        for (int i = 0; i < v.size() / 2; i++) {
+            mx = max(mx, v[i]);
+            mx2 += v[i];
+        }
+        sum -= mx2;
+        mx1 = percent(mx2, 30);//269 * 0.7 + 1 = 189
+        sum += mx1; //1314
+        cout << sum << endl
+             << mx << endl;
+        return 0;
+    */
 
     /*ll minim(int *m, int len){
         int min = *m;
@@ -110,12 +135,12 @@ int main(){
     return 0;
     */
 
-        /*ll n;
-    cin>>n;
-    ll w = n / 7;
-    ll d = n % 7;
-    ll work = w * 5 + min(d, 5ll);
-    ll t = work * (work + 1) / 2;
-    cout<< t << endl;
-    return 0;*/
+    /*ll n;
+cin>>n;
+ll w = n / 7;
+ll d = n % 7;
+ll work = w * 5 + min(d, 5ll);
+ll t = work * (work + 1) / 2;
+cout<< t << endl;
+return 0;*/
 }
