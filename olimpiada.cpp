@@ -1,7 +1,47 @@
 #include <bits/stdc++.h>
+#include <windows.h>
 using namespace std;
 typedef long long ll;
 int main(){
+    ios::base(false);
+    cin.tie(NULL);
+
+    //изменение кодировки из-за некорректнной работы setlocale
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+
+    ifstream file("students.txt");
+    ofstream file1("best_students.txt");
+
+    if (file.is_open()) {
+        string s;
+        while (getline(file, s)) {
+            if (s.empty()) continue;
+            stringstream ss(s);
+            string name, mark;
+            getline(ss, name, ';');
+
+            double sm = 0;
+            int k = 0;
+
+            while (getline(ss, mark, ';')) {
+                sm += stoi(mark);
+                k++;
+            }
+
+            if (k > 0 && sm / k > 4.0) {
+                file1 << name << " " << sm / k << endl;
+                cout << name << " " << sm / k << endl;
+            }
+        }
+
+        file.close();
+        file1.close();
+    }
+
+    return 0;
+
+    /*
     ifstream file("numbers.txt");
     if(file.is_open()){
         ofstream file1("even.txt");
@@ -18,7 +58,7 @@ int main(){
         }
     }
     file.close();
-
+*/
     /*ofstream file("lesson.txt", ios_base::out);
     if(file.is_open()){
         file << "Hello world" << endl;
