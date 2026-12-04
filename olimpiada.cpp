@@ -17,9 +17,6 @@ int main(){
             n = trunc(n * 1000.00) / 1000.00;
             v.push_back(n);
         }
-        if (!v.empty()) {
-            v1[0].push_back(v[0]);
-        }
         sort(v.begin(), v.end());
         for (int i = 0; i < int(v.size()) - 1; i++){
             if (v[i + 1] - v[i] <= 2){
