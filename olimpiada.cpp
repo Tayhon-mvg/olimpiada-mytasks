@@ -3,44 +3,82 @@
 using namespace std;
 typedef long long ll;
 int main(){
-    ios::base(false);
-    cin.tie(NULL);
-
-    //изменение кодировки из-за некорректнной работы setlocale
-    SetConsoleOutputCP(65001);
-    SetConsoleCP(65001);
-
-    ifstream file("students.txt");
-    ofstream file1("best_students.txt");
-
-    if (file.is_open()) {
+    ifstream file("koordinats.txt");
+    ofstream file1("klaster1.txt");
+    ofstream file2("klaster2.txt");
+    if(file.is_open()){
         string s;
-        while (getline(file, s)) {
-            if (s.empty()) continue;
-            stringstream ss(s);
-            string name, mark;
-            getline(ss, name, ';');
-
-            double sm = 0;
-            int k = 0;
-
-            while (getline(ss, mark, ';')) {
-                sm += stoi(mark);
-                k++;
+        double mn = 1e7;
+        vector<double> v;
+        vector<vector<double>> v1(1);
+        while (file >> s){
+            replace(s.begin(), s.end(), ',', '.');
+            double n = stod(s);
+            n = trunc(n * 1000.00) / 1000.00;
+            v.push_back(n);
+        }
+        if (!v.empty()) {
+            v1[0].push_back(v[0]);
+        }
+        sort(v.begin(), v.end());
+        for (int i = 0; i < int(v.size()) - 1; i++){
+            if (v[i + 1] - v[i] <= 2){
+                v1.back().push_back(v[i + 1]); 
             }
-
-            if (k > 0 && sm / k > 4.0) {
-                file1 << name << " " << sm / k << endl;
-                cout << name << " " << sm / k << endl;
+            else{
+                v1.push_back({v[i + 1]}); 
             }
         }
+        if (v1.size() >= 1){
+            for (double x : v1[0]) file1 << x << endl;
+        }
+        if (v1.size() >= 2) {
+            for (double x : v1[1]) file2 << x << endl;
+        }
+    cout << fixed << setprecision(3) << endl;
+    file.close();
+    file1.close();
+    file2.close();
+}
+else{
+    cout << "Script error" << endl;
+}
+    /*
+        //изменение кодировки из-за некорректнной работы setlocale
+        SetConsoleOutputCP(65001);
+        SetConsoleCP(65001);
 
-        file.close();
-        file1.close();
-    }
+        ifstream file("students.txt");
+        ofstream file1("best_students.txt");
 
-    return 0;
+        if (file.is_open()) {
+            string s;
+            while (getline(file, s)) {
+                if (s.empty()) continue;
+                stringstream ss(s);
+                string name, mark;
+                getline(ss, name, ';');
 
+                double sm = 0;
+                int k = 0;
+
+                while (getline(ss, mark, ';')) {
+                    sm += stoi(mark);
+                    k++;
+                }
+
+                if (k > 0 && sm / k > 4.0) {
+                    file1 << name << " " << sm / k << endl;
+                    cout << name << " " << sm / k << endl;
+                }
+            }
+
+            file.close();
+            file1.close();
+        }
+
+        return 0;
+    */
     /*
     ifstream file("numbers.txt");
     if(file.is_open()){
