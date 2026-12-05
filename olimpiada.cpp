@@ -2,44 +2,95 @@
 #include <windows.h>
 using namespace std;
 typedef long long ll;
-int main(){
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
     ifstream file("koordinats.txt");
     ofstream file1("klaster1.txt");
     ofstream file2("klaster2.txt");
-    if(file.is_open()){
-        string s;
-        double mn = 1e7;
-        vector<double> v;
-        vector<vector<double>> v1(1);
-        while (file >> s){
-            replace(s.begin(), s.end(), ',', '.');
-            double n = stod(s);
-            n = trunc(n * 1000.00) / 1000.00;
-            v.push_back(n);
-        }
-        sort(v.begin(), v.end());
-        for (int i = 0; i < int(v.size()) - 1; i++){
-            if (v[i + 1] - v[i] <= 2){
-                v1.back().push_back(v[i + 1]); 
+
+    if (!file.is_open()) {
+        cout << "Script error" << endl;
+        return 0;
+    }
+
+    string sx, sy;
+    vector<pair<double, double>> pts;
+
+    while (file >> sx >> sy) {
+        replace(sx.begin(), sx.end(), ',', '.');
+        replace(sy.begin(), sy.end(), ',', '.');
+        pts.push_back({stod(sx), stod(sy)});
+    }
+
+    int n = pts.size();
+    vector<bool> u(n, false);
+    vector<vector<pair<double, double>>> cl;
+
+    for (int i = 0; i < n; i++) {
+        if (!u[i]) {
+            vector<pair<double, double>> cur;
+            queue<int> q;
+            q.push(i);
+            u[i] = true;
+
+            while (!q.empty()) {
+                int v = q.front();
+                q.pop();
+                cur.push_back(pts[v]);
+
+                for (int j = 0; j < n; j++) {
+                    double d = hypot(pts[v].first - pts[j].first,
+                                     pts[v].second - pts[j].second);
+                    if (!u[j] && d <= 2.0) {
+                        u[j] = true;
+                        q.push(j);
+                    }
+                }
             }
-            else{
-                v1.push_back({v[i + 1]}); 
+            cl.push_back(cur);
+        }
+    }
+
+    if (cl.size() >= 1) {
+        for (auto p : cl[0]) file1 << p.first << " " << p.second << "\n";
+    }
+    if (cl.size() >= 2) {
+        for (auto p : cl[1]) file2 << p.first << " " << p.second << "\n";
+    }
+
+    double sumX = 0, sumY = 0;
+    for (auto& c : cl) {
+        double minSum = 1e18;
+        pair<double, double> ctr;
+        for (auto& p1 : c) {
+            double s = 0;
+            for (auto& p2 : c) {
+                s += hypot(p1.first - p2.first, p1.second - p2.second);
+            }
+            if (s < minSum) {
+                minSum = s;
+                ctr = p1;
             }
         }
-        if (v1.size() >= 1){
-            for (double x : v1[0]) file1 << x << endl;
-        }
-        if (v1.size() >= 2) {
-            for (double x : v1[1]) file2 << x << endl;
-        }
-    cout << fixed << setprecision(3) << endl;
+        sumX += ctr.first;
+        sumY += ctr.second;
+    }
+
+    double px = sumX / cl.size();
+    double py = sumY / cl.size();
+
+    cout << "Кластеров: " << cl.size() << endl;
+    cout << (long long)(abs(px) * 10000) << " "
+         << (long long)(abs(py) * 10000) << endl;
+
     file.close();
     file1.close();
     file2.close();
-}
-else{
-    cout << "Script error" << endl;
-}
+
     /*
         //изменение кодировки из-за некорректнной работы setlocale
         SetConsoleOutputCP(65001);
