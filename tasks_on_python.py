@@ -1,3 +1,32 @@
+def main():
+    s1 = input().strip()
+    s2 = input().strip()
+
+    n, m = len(s1), len(s2)
+    d1 = list(range(m + 1))
+    cv = [0] * (m + 1)
+
+    for i in range(1, n + 1):
+        cv[0] = i
+        c1 = s1[i - 1]
+        for j in range(1, m + 1):
+            if c1 == s2[j - 1]:
+                cv[j] = d1[j - 1]
+            else:
+                cv[j] = 1 + min(
+                    d1[j],
+                    cv[j - 1],
+                    d1[j - 1]
+                )
+        d1, cv = cv, d1
+
+    print(d1[m])
+
+if __name__ == "__main__":
+    main()
+
+
+'''
 #task_25
 def count_del(n):
     dels = set()
@@ -12,7 +41,7 @@ nums = [84052,84130]
 bestn = max(nums, key = lambda x: (count_del(x), - x)) 
 print(bestn)
 print(count_del(bestn))
-        
+'''        
 '''
 from math import hypot
 from collections import deque
