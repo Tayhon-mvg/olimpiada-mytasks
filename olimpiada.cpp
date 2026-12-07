@@ -2,13 +2,53 @@
 #include <windows.h>
 using namespace std;
 typedef long long ll;
-#include <bits/stdc++.h>
-using namespace std;
-
 int main() {
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
-    ifstream file("koordinats.txt");
+    ll k = 0;
+    vector<ll> unv(6, 0);
+    string s;
+    cin >> s;
+    for (char i : s) {
+        if (i >= '0' && i <= '5') {
+            ll d = i - '0';
+            unv[d]++;
+            k++;
+        }
+    }
+    if (k == 0) {
+        cout << "-1" << endl;
+        return 0;
+    }
+    ll nc = 0;
+    string s1 = "";
+    for (ll i = 0; i <= 5; i++) {
+        if (unv[i] % 2 != 0) {
+            nc++;
+            s1 = to_string(i);
+        }
+    }
+    if (nc > 1) {
+        cout << "-1" << endl;
+        return 0;
+    }
+    string v = "";
+    for (ll i = 5; i >= 0; i--) {
+        for (ll j = 0; j < unv[i] / 2; j++) {
+            v += to_string(i);
+        }
+    }
+    string v1 = v;
+    reverse(v1.begin(), v1.end());
+    string r = v + s1 + v1;
+    if (r.size() > 1 && r[0] == '0') {
+        cout << "-1" << endl;
+    } else {
+        cout << r << endl;
+    }
+    return 0;
+
+    /*ifstream file("koordinats.txt");
     ofstream file1("klaster1.txt");
     ofstream file2("klaster2.txt");
 
@@ -90,7 +130,7 @@ int main() {
     file.close();
     file1.close();
     file2.close();
-
+*/
     /*
         //изменение кодировки из-за некорректнной работы setlocale
         SetConsoleOutputCP(65001);
