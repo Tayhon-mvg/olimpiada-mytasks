@@ -2,10 +2,59 @@
 #include <windows.h>
 using namespace std;
 typedef long long ll;
+struct browser{
+    stack<ll> back;
+    stack<ll> forward;
+    browser(){
+        back.push(0);
+    }
+    void go(ll p){
+        back.push(p);
+        while (!forward.empty()){
+            forward.pop();
+        }
+    }
+    void backs(){
+        if(!back.size()>1){
+            forward.push(back.top());
+            back.pop();
+        }
+    }
+    void forwards(){
+        if(!forward.empty()){
+            back.push(forward.top());
+            forward.pop();
+        }
+    }
+};
 int main() {
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
-    ll k = 0;
+    browser vxop;
+    int s;
+    cout << "Вы в браузере: Vxop.ru" << endl;
+    cout << "Действия:" << endl
+         << "1. Переход на новую страницу по номеру." << endl
+         << "2. Назад." << endl
+         << "3. Вперед." << endl
+         << "0. Выход." << endl;
+    cin >> s;
+    if (s==0)   return 0;
+    if (s==1){
+        ll p;
+        cout << "Номер страницы:" << endl;
+        cin >> p;
+        vxop.go(p);
+    }
+    else if (s==2){
+        vxop.backs();
+    }
+    else if (s==3){
+        vxop.forwards();
+    }
+    return 0;
+
+    /*ll k = 0;
     vector<ll> unv(6, 0);
     string s;
     cin >> s;
@@ -47,7 +96,7 @@ int main() {
         cout << r << endl;
     }
     return 0;
-
+*/
     /*ifstream file("koordinats.txt");
     ofstream file1("klaster1.txt");
     ofstream file2("klaster2.txt");
