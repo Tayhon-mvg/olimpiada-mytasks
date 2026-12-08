@@ -2,58 +2,128 @@
 #include <windows.h>
 using namespace std;
 typedef long long ll;
-struct browser{
-    stack<ll> back;
-    stack<ll> forward;
-    browser(){
-        back.push(0);
-    }
-    void go(ll p){
-        back.push(p);
-        while (!forward.empty()){
-            forward.pop();
-        }
-    }
-    void backs(){
-        if(!back.size()>1){
-            forward.push(back.top());
-            back.pop();
-        }
-    }
-    void forwards(){
-        if(!forward.empty()){
-            back.push(forward.top());
-            forward.pop();
-        }
-    }
-};
-int main() {
+int main(){
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
-    browser vxop;
-    int s;
-    cout << "Вы в браузере: Vxop.ru" << endl;
-    cout << "Действия:" << endl
-         << "1. Переход на новую страницу по номеру." << endl
-         << "2. Назад." << endl
-         << "3. Вперед." << endl
-         << "0. Выход." << endl;
+    string s;
     cin >> s;
-    if (s==0)   return 0;
-    if (s==1){
-        ll p;
-        cout << "Номер страницы:" << endl;
-        cin >> p;
-        vxop.go(p);
+    ll a = 0, b = 0, c = 0;
+    vector<string> v;
+    string cur = "";
+    for (int i = 0; i < s.size(); i++) {
+        if (s[i] == '=') break; 
+        if ((s[i] == '+' || s[i] == '-') && i > 0) {
+            v.push_back(cur);
+            cur = "";
+        }
+        cur += s[i];
     }
-    else if (s==2){
-        vxop.backs();
+    if (cur != "") v.push_back(cur); 
+    for (string p : v) {
+        ll pos = -1; 
+        bool kv = false; 
+
+        for (int i = 0; i < p.size(); i++) {
+            if (p[i] == 'x') {
+                pos = i;
+                if (i + 3 < p.size() && p.substr(i, 4) == "x**2") {
+                    kv = true;
+                }
+                break;
+            }
+        }
+        if (pos == -1) {
+            c += stoll(p);
+        } else {
+            string num = p.substr(0, pos);
+            ll k = 1;
+            if (num == "" || num == "+") k = 1;
+            else if (num == "-") k = -1;
+            else k = stoll(num);
+
+            if (kv) a += k;
+            else b += k;
+        }
     }
-    else if (s==3){
-        vxop.forwards();
+    ll d = (b * b) - 4 * a * c;
+    if (d > 0){
+        ll x1 = ((-b + sqrt(d) / (2 * a)));
+        ll x2 = ((-b - sqrt(d) / (2 * a)));
+        cout << "a = " << a << endl;
+        cout << "b = " << b << endl;
+        cout << "c = " << c << endl;
+        cout << "x1 = " << x1 << endl;
+        cout << "x2 = " << x2 << endl;
     }
+    else if (d == 0){
+        ll x = (-b / (2 * a));
+        cout << "a = " << a << endl;
+        cout << "b = " << b << endl;
+        cout << "c = " << c << endl;
+        cout << "x = " << x << endl;
+    }
+    else {
+        cout << "Для: a = " << a << " " << "b = " << b << " " << "c = " << c << endl;
+        cout << "Корней нет" << endl;
+    }    
     return 0;
 
+
+
+
+    /*
+    struct browser{
+        stack<ll> back;
+        stack<ll> forward;
+        browser(){
+            back.push(0);
+        }
+        void go(ll p){
+            back.push(p);
+            while (!forward.empty()){
+                forward.pop();
+            }
+        }
+        void backs(){
+            if(!back.size()>1){
+                forward.push(back.top());
+                back.pop();
+            }
+        }
+        void forwards(){
+            if(!forward.empty()){
+                back.push(forward.top());
+                forward.pop();
+            }
+        }
+    };
+    int main() {
+        SetConsoleOutputCP(65001);
+        SetConsoleCP(65001);
+        browser vxop;
+        int s;
+        cout << "Вы в браузере: Vxop.ru" << endl;
+        cout << "Действия:" << endl
+             << "1. Переход на новую страницу по номеру." << endl
+             << "2. Назад." << endl
+             << "3. Вперед." << endl
+             << "0. Выход." << endl;
+        cin >> s;
+        if (s==0)   return 0;
+        if (s==1){
+            ll p;
+            cout << "Номер страницы:" << endl;
+            cin >> p;
+            vxop.go(p);
+        }
+        else if (s==2){
+            vxop.backs();
+        }
+        else if (s==3){
+            vxop.forwards();
+        }
+        return 0;
+    */
     /*ll k = 0;
     vector<ll> unv(6, 0);
     string s;
