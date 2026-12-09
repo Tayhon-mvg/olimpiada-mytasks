@@ -1,3 +1,18 @@
+import pathlib as pl
+rs = {'.log', '.txt'}
+folder = pl.Path('.') 
+files = [
+    p for p in folder.rglob('*')
+    if p.is_file() and p.suffix.lower() in rs and p.name != 'list.txt'
+]
+with open('list.txt', 'w', encoding='utf-8') as file:
+    for i in files:
+        file.write(f'{i}\n')
+
+
+
+
+'''
 def main():
     s1 = input().strip()
     s2 = input().strip()
@@ -24,7 +39,7 @@ def main():
 
 if __name__ == "__main__":
     main()
-
+'''
 
 '''
 #task_25
