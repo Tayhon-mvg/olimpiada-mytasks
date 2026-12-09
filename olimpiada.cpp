@@ -5,6 +5,20 @@ typedef long long ll;
 int main(){
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
+    struct turtle{
+        ll x, y;
+        turtle(ll x, ll y){
+            this -> x = x;
+            this -> y = y;
+        }
+    };
+    ll x, y;
+    cin >> x >> y;
+    turtle t((x * 10 - 30 + 144 / 3), (y - 80 * 2 / 4 + 1030 / 3));
+    cout << t.x << " " << t.y << endl;
+    return 0;
+
+    /*
     string s;
     cin >> s;
     ll a = 0, b = 0, c = 0;
@@ -67,7 +81,7 @@ int main(){
         cout << "Корней нет" << endl;
     }    
     return 0;
-
+*/
 
 
 
