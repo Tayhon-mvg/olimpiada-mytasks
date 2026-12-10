@@ -2,9 +2,30 @@
 #include <windows.h>
 using namespace std;
 typedef long long ll;
+double g = 9.8;
 int main(){
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
+    double m, v0, t = 0;
+    cin >> m >> v0;
+    double h = v0 * t - g * t * t / 2;
+    double ek = m * v0 * v0 / 2;
+    double ep = m * g * h;
+    double v = v0 - g * t;
+    cout << "t" << '\t' << "Ek" << '\t' << "Ep" << endl;
+    cout << t << '\t' << ek << '\t' << ep << endl;
+    while (true){
+        t += 0.5;
+        h = v0 * t - g * t * t / 2;
+        v = v0 - g * t;
+        ek = m * v * v / 2;
+        ep = m * g * h;
+        if (h <= 0) break;
+        cout << t << '\t' << ek << '\t' << ep << endl;
+    }
+
+
+    /*
     struct turtle{
         ll x, y;
         turtle(ll x, ll y){
@@ -17,7 +38,7 @@ int main(){
     turtle t((x * 10 - 30 + 144 / 3), (y - 80 * 2 / 4 + 1030 / 3));
     cout << t.x << " " << t.y << endl;
     return 0;
-
+*/
     /*
     string s;
     cin >> s;
