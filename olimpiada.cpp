@@ -2,11 +2,48 @@
 #include <windows.h>
 using namespace std;
 typedef long long ll;
-double g = 9.8;
+//double g = 9.8;
 int main(){
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
-    double m, v0, t = 0;
+    int n;
+    cin >> n;
+    int sm = 0;
+    for (int i = 0; i < n; i++) {
+        string s;
+        cin >> s;
+        try {
+            if (s == "add") {
+                int num;
+                cin >> num;
+                if (num <= 0) {
+                    throw invalid_argument("Ошибка, сумма должна быть больше нуля");
+                }
+                sm += num;
+                cout << "Баланс пополнен" << endl;
+            } 
+            else if (s == "pay") {
+                int num;
+                cin >> num;
+                if (num <= 0) {
+                    throw invalid_argument("Ошибка, сумма должна быть больше нуля");
+                }
+                if (sm < num) {
+                    throw runtime_error("Ошибка, недостаточно средств");
+                }
+                sm -= num;
+                cout << "Покупка выполнена" << endl;
+            } 
+            else if (s == "check") {
+                cout << "Баланс " << sm << endl;
+            }
+        } 
+        catch (const exception& e) {
+            cout << e.what() << endl;
+        }
+    }
+    return 0;
+    /*double m, v0, t = 0;
     cin >> m >> v0;
     double h = v0 * t - g * t * t / 2;
     double ek = m * v0 * v0 / 2;
@@ -23,7 +60,7 @@ int main(){
         if (h <= 0) break;
         cout << t << '\t' << ek << '\t' << ep << endl;
     }
-
+*/
 
     /*
     struct turtle{
