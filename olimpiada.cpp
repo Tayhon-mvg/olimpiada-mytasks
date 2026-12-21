@@ -6,7 +6,25 @@ typedef long long ll;
 int main(){
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
-    int n;
+    ifstream file("24.txt");
+    string s;
+    getline(file, s);
+    int k = 1, mx = 0;
+    for (size_t i = 1; i < s.size(); i++) {
+        char c2 = s[i-1];
+        char c1 = s[i];
+        if ((c2 == 'K' && c1 == 'L') || (c2 == 'L' && c1 == 'K')) {
+            if (k > mx) mx = k;
+            k = 1;
+        } else {
+            k++;
+        }
+    }
+    if (k > mx) mx = k;
+
+    cout << mx;
+    return 0;
+    /*int n;
     cin >> n;
     int sm = 0;
     for (int i = 0; i < n; i++) {
@@ -43,6 +61,7 @@ int main(){
         }
     }
     return 0;
+    */
     /*double m, v0, t = 0;
     cin >> m >> v0;
     double h = v0 * t - g * t * t / 2;
