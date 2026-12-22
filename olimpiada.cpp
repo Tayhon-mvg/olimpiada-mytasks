@@ -2,11 +2,76 @@
 #include <windows.h>
 using namespace std;
 typedef long long ll;
-//double g = 9.8;
+int f8(string &oct){
+    int r = 0;
+    for (char c : oct) {
+        r = r * 8 + (c - '0');
+    }
+    return r;
+}
 int main(){
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
-    ifstream file("24.txt");
+    string s;
+    int flag = 0;
+    cin >> s;
+    for (int i = 0; i < s.size();i++){
+        if (s[i] >= '0' && s[i] <= '7' && f8(s) % 7 == 0){
+            flag++;
+        }
+        else {
+            flag = 0;
+        }
+    }
+    if(flag > 0){
+        cout << "YES";
+    }
+    else{
+        cout << "NO";
+    }
+
+    // double g = 9.8;
+    /*ll spf(ll n){
+        if (n % 2 == 0)
+            return 2;
+        for (ll p = 3; p * p <= n;p+=2){
+            if (n % p == 0)
+                return p;
+        }
+        return n;
+    }
+    int main(){
+        SetConsoleOutputCP(65001);
+        SetConsoleCP(65001);
+        int t;
+        ll n;
+        int k = 0;
+        cin >> t;
+        for (int i = 0; i < t;i++){
+            cin >> n;
+            if (n == 1)
+                k = 1;
+            else if (n % 2 == 0){
+                k = n / 2;
+            }
+            else if (n % 3 == 0){
+                k = n / 3;
+            }
+            else {
+                ll p = spf(n);
+                if (p == n){
+                    if (n >= 31)
+                        k = 3;
+                    else
+                        k = 1;
+                } else {
+                    k = n / p;
+                }
+            }
+        }
+        cout << k << endl;
+        */
+    /*ifstream file("24.txt");
     string s;
     getline(file, s);
     int k = 1, mx = 0;
@@ -21,9 +86,9 @@ int main(){
         }
     }
     if (k > mx) mx = k;
-
     cout << mx;
     return 0;
+    */
     /*int n;
     cin >> n;
     int sm = 0;
@@ -39,7 +104,7 @@ int main(){
                 }
                 sm += num;
                 cout << "Баланс пополнен" << endl;
-            } 
+            }
             else if (s == "pay") {
                 int num;
                 cin >> num;
@@ -51,11 +116,11 @@ int main(){
                 }
                 sm -= num;
                 cout << "Покупка выполнена" << endl;
-            } 
+            }
             else if (s == "check") {
                 cout << "Баланс " << sm << endl;
             }
-        } 
+        }
         catch (const exception& e) {
             cout << e.what() << endl;
         }
@@ -102,17 +167,17 @@ int main(){
     vector<string> v;
     string cur = "";
     for (int i = 0; i < s.size(); i++) {
-        if (s[i] == '=') break; 
+        if (s[i] == '=') break;
         if ((s[i] == '+' || s[i] == '-') && i > 0) {
             v.push_back(cur);
             cur = "";
         }
         cur += s[i];
     }
-    if (cur != "") v.push_back(cur); 
+    if (cur != "") v.push_back(cur);
     for (string p : v) {
-        ll pos = -1; 
-        bool kv = false; 
+        ll pos = -1;
+        bool kv = false;
 
         for (int i = 0; i < p.size(); i++) {
             if (p[i] == 'x') {
@@ -156,11 +221,9 @@ int main(){
     else {
         cout << "Для: a = " << a << " " << "b = " << b << " " << "c = " << c << endl;
         cout << "Корней нет" << endl;
-    }    
+    }
     return 0;
 */
-
-
 
     /*
     struct browser{
@@ -458,7 +521,7 @@ int main(){
     cin.tie(nullptr);
     ll n, q, num;
     cin >> n >> q;
-    
+
     vector<ll> v(n + 1, 0);
     for (ll i = 1; i <= q; i++) {
         cin >> num;
@@ -470,7 +533,7 @@ int main(){
             cout << x << " ";
         }
     }
-    
+
     vector<pair<ll, ll>> res;
     for (ll x = 1; x <= n; x++) {
         if (v[x] > 0) {
