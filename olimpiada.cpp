@@ -2,34 +2,57 @@
 #include <windows.h>
 using namespace std;
 typedef long long ll;
-int f8(string &oct){
-    int r = 0;
-    for (char c : oct) {
-        r = r * 8 + (c - '0');
-    }
-    return r;
-}
 int main(){
-    SetConsoleOutputCP(65001);
-    SetConsoleCP(65001);
-    string s;
-    int flag = 0;
-    cin >> s;
-    for (int i = 0; i < s.size();i++){
-        if (s[i] >= '0' && s[i] <= '7' && f8(s) % 7 == 0){
-            flag++;
+    int n, sm = 0, num = 0;
+    int mx = -1e7;
+    cin >> n;
+    for (int i = 0; i < n; i++){
+        cin >> num;
+        if(num % 3 == 0){
+            mx = max(mx, num);
         }
-        else {
-            flag = 0;
+        if(num % 2 == 0){
+            sm += num * 2;
+        }
+        if(num % 2 != 0){
+            sm += num;
         }
     }
-    if(flag > 0){
-        cout << "YES";
+    if (mx != -1e7){
+        cout << sm - mx << endl;
     }
-    else{
-        cout << "NO";
+    else {
+        cout << sm << endl;
     }
 
+    /*int f8(string &oct){
+        int r = 0;
+        for (char c : oct) {
+            r = r * 8 + (c - '0');
+        }
+        return r;
+    }
+    int main(){
+        SetConsoleOutputCP(65001);
+        SetConsoleCP(65001);
+        string s;
+        int flag = 0;
+        cin >> s;
+        for (int i = 0; i < s.size();i++){
+            if (s[i] >= '0' && s[i] <= '7' && f8(s) % 7 == 0){
+                flag++;
+            }
+            else {
+                flag = 0;
+            }
+        }
+        if(flag > 0){
+            cout << "YES";
+        }
+        else{
+            cout << "NO";
+        }
+    */
     // double g = 9.8;
     /*ll spf(ll n){
         if (n % 2 == 0)
