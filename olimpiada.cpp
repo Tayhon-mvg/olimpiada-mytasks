@@ -2,8 +2,34 @@
 #include <windows.h>
 using namespace std;
 typedef long long ll;
+int f8(string &oct){
+    int r = 0;
+    for (char c : oct) {
+        r = r * 9 + (c - '0');
+    }
+    return r;
+}
 int main(){
-    int n, sm = 0, num = 0;
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+    string s;
+    int flag = 0;
+    cin >> s;
+    for (int i = 0; i < s.size(); i++){
+        if (s[i] >= '0' &&s[i] <= '8' && f8(s) % 8 == 0){
+            flag++;
+        }
+        else{
+            flag = 0;
+        }
+    }
+    if (flag > 0){
+        cout << "YES!";
+    }
+    else{
+        cout << "NO!";
+    }
+    /*int n, sm = 0, num = 0;
     int mx = -1e7;
     cin >> n;
     for (int i = 0; i < n; i++){
@@ -24,7 +50,7 @@ int main(){
     else {
         cout << sm << endl;
     }
-
+*/
     /*int f8(string &oct){
         int r = 0;
         for (char c : oct) {
