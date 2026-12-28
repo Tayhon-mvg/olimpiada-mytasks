@@ -2,10 +2,10 @@
 #include <windows.h>
 using namespace std;
 typedef long long ll;
-int f8(string &oct){
+int bin(string &bin){
     int r = 0;
-    for (char c : oct) {
-        r = r * 9 + (c - '0');
+    for (char c : bin) {
+        r = r * 2 + (c - '0');
     }
     return r;
 }
@@ -13,22 +13,28 @@ int main(){
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
     string s;
-    int flag = 0;
     cin >> s;
-    for (int i = 0; i < s.size(); i++){
-        if (s[i] >= '0' &&s[i] <= '8' && f8(s) % 8 == 0){
-            flag++;
+    cout << bin(s) << endl;
+    /*int main(){
+        SetConsoleOutputCP(65001);
+        SetConsoleCP(65001);
+        string s;
+        int flag = 0;
+        cin >> s;
+        for (int i = 0; i < s.size(); i++){
+            if (s[i] >= '0' &&s[i] <= '8' && bin(s) % 8 == 0){
+                flag++;
+            }
+            else{
+                flag = 0;
+            }
+        }
+        if (flag > 0){
+            cout << "YES!";
         }
         else{
-            flag = 0;
-        }
-    }
-    if (flag > 0){
-        cout << "YES!";
-    }
-    else{
-        cout << "NO!";
-    }
+            cout << "NO!";
+        }*/
     /*int n, sm = 0, num = 0;
     int mx = -1e7;
     cin >> n;

@@ -1,0 +1,8 @@
+best_students.txt
+even.txt
+klaster1.txt
+klaster2.txt
+koordinats.txt
+numbers.txt
+odd.txt
+students.txt
